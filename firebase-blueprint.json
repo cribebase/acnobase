@@ -1,0 +1,488 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Account profile and operational metadata for an ACNOBASE user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "phoneNumber": { "type": "string", "maxLength": 20 },
+        "phoneMasked": { "type": "string", "maxLength": 20 },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended"] },
+        "planId": { "type": "string", "enum": ["free", "basic_20", "pro_30"] },
+        "pinConfigured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "lastLoginAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "accountStatus", "planId", "createdAt", "updatedAt"]
+    },
+    "UserDevice": {
+      "title": "UserDevice",
+      "description": "Active device session record for single-device tracking and revocation.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "deviceName": { "type": "string", "maxLength": 140 },
+        "platform": { "type": "string", "maxLength": 80 },
+        "sessionStatus": { "type": "string", "enum": ["active", "revoked"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastActiveAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "deviceName", "sessionStatus", "createdAt", "lastActiveAt"]
+    },
+    "PhoneLookup": {
+      "title": "PhoneLookup",
+      "description": "Hashed Bangladesh phone number directory entry preventing public enumeration.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "phoneHash": { "type": "string", "maxLength": 64, "pattern": "^[a-f0-9]{64}$" },
+        "phoneMasked": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "phoneHash", "phoneMasked", "createdAt"]
+    },
+    "Folder": {
+      "title": "Folder",
+      "description": "User-owned nested folder inside ACNOBASE Drive.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 160 },
+        "parentFolderId": { "type": "string", "maxLength": 128 },
+        "path": { "type": "string", "maxLength": 1000 },
+        "color": { "type": "string", "maxLength": 20 },
+        "starred": { "type": "boolean" },
+        "trashed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "parentFolderId", "starred", "trashed", "createdAt", "updatedAt"]
+    },
+    "FileItem": {
+      "title": "FileItem",
+      "description": "Private file metadata linked to a server-stored encrypted/confined binary.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "folderId": { "type": "string", "maxLength": 128 },
+        "fileName": { "type": "string", "maxLength": 240 },
+        "originalName": { "type": "string", "maxLength": 240 },
+        "storagePath": { "type": "string", "maxLength": 400 },
+        "mimeType": { "type": "string", "maxLength": 140 },
+        "fileSize": { "type": "number" },
+        "fileType": { "type": "string", "enum": ["video", "pdf", "image", "audio", "document", "archive", "other"] },
+        "duration": { "type": "number" },
+        "resolution": { "type": "string", "maxLength": 40 },
+        "sha256": { "type": "string", "maxLength": 64 },
+        "starred": { "type": "boolean" },
+        "trashed": { "type": "boolean" },
+        "uploadStatus": { "type": "string", "enum": ["uploading", "completed", "failed"] },
+        "versionNumber": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "folderId", "fileName", "originalName", "storagePath", "mimeType", "fileSize", "fileType", "starred", "trashed", "uploadStatus", "createdAt", "updatedAt"]
+    },
+    "FileComment": {
+      "title": "FileComment",
+      "description": "Discussion comment attached to a shared file.",
+      "type": "object",
+      "properties": {
+        "fileId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "body": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fileId", "authorId", "authorName", "body", "createdAt"]
+    },
+    "Share": {
+      "title": "Share",
+      "description": "Direct phone-number-based share edge between owner and recipient.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerName": { "type": "string", "maxLength": 120 },
+        "recipientId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientPhoneMasked": { "type": "string", "maxLength": 20 },
+        "resourceType": { "type": "string", "enum": ["file", "folder"] },
+        "resourceId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "resourceName": { "type": "string", "maxLength": 240 },
+        "resourceMimeType": { "type": "string", "maxLength": 140 },
+        "resourceFileType": { "type": "string", "maxLength": 30 },
+        "resourceFileSize": { "type": "number" },
+        "permission": { "type": "string", "enum": ["viewer", "commenter", "editor"] },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined", "revoked"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "recipientId", "recipientPhoneMasked", "resourceType", "resourceId", "resourceName", "permission", "status", "createdAt", "updatedAt"]
+    },
+    "StorageUsage": {
+      "title": "StorageUsage",
+      "description": "Per-user storage quota and transactional usage counters in real bytes.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "usedBytes": { "type": "number" },
+        "reservedBytes": { "type": "number" },
+        "quotaBytes": { "type": "number" },
+        "planId": { "type": "string", "enum": ["free", "basic_20", "pro_30"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "usedBytes", "reservedBytes", "quotaBytes", "planId", "updatedAt"]
+    },
+    "StorageEvent": {
+      "title": "StorageEvent",
+      "description": "Immutable storage ledger event for quota auditing and reconciliation.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fileId": { "type": "string", "maxLength": 128 },
+        "eventType": { "type": "string", "enum": ["upload_completed", "file_deleted", "quota_upgraded", "reconciled"] },
+        "deltaBytes": { "type": "number" },
+        "note": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "eventType", "deltaBytes", "createdAt"]
+    },
+    "UploadSession": {
+      "title": "UploadSession",
+      "description": "Persisted resumable multipart upload session record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fileName": { "type": "string", "maxLength": 240 },
+        "mimeType": { "type": "string", "maxLength": 140 },
+        "folderId": { "type": "string", "maxLength": 128 },
+        "expectedSize": { "type": "number" },
+        "uploadedSize": { "type": "number" },
+        "chunkSize": { "type": "number" },
+        "totalChunks": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "paused", "completed", "cancelled", "failed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "fileName", "mimeType", "folderId", "expectedSize", "uploadedSize", "status", "createdAt", "updatedAt"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "User subscription plan allocation.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "planId": { "type": "string", "enum": ["free", "basic_20", "pro_30"] },
+        "storageGB": { "type": "number" },
+        "priceBDT": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "expired", "cancelled"] },
+        "billingPeriod": { "type": "string", "maxLength": 40 },
+        "startsAt": { "type": "string", "format": "date-time" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "planId", "storageGB", "priceBDT", "status", "createdAt", "updatedAt"]
+    },
+    "PaymentApplication": {
+      "title": "PaymentApplication",
+      "description": "Subscription payment proof submitted by a user for admin review.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userDisplayName": { "type": "string", "maxLength": 120 },
+        "userEmail": { "type": "string", "maxLength": 200 },
+        "planId": { "type": "string", "enum": ["basic_20", "pro_30"] },
+        "method": { "type": "string", "enum": ["bKash", "Nagad", "Rocket", "PathaoPay", "CellFin", "Muktopay", "TallyPay"] },
+        "amountBDT": { "type": "number" },
+        "senderNumber": { "type": "string", "maxLength": 20 },
+        "transactionId": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "proofNote": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "needs_info"] },
+        "reviewNote": { "type": "string", "maxLength": 300 },
+        "reviewedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "planId", "method", "amountBDT", "senderNumber", "transactionId", "status", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User-facing notification for shares, payments, logins, and alerts.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["share", "payment", "security", "storage", "announcement", "support"] },
+        "title": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 500 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "type", "title", "message", "read", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "User support ticket submitted to ACNOBASE staff.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "email": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 60 },
+        "subject": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["open", "in_progress", "escalated", "resolved"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "high", "urgent"] },
+        "adminReply": { "type": "string", "maxLength": 1000 },
+        "internalNote": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "fullName", "email", "category", "subject", "description", "status", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Platform-wide operational announcement published by administrators.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 1000 },
+        "severity": { "type": "string", "enum": ["info", "warning", "emergency"] },
+        "active": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "severity", "active", "createdBy", "createdAt"]
+    },
+    "AdminAuditLog": {
+      "title": "AdminAuditLog",
+      "description": "Immutable operational audit record of administrator actions.",
+      "type": "object",
+      "properties": {
+        "adminId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "maxLength": 100 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminId", "action", "targetId", "summary", "createdAt"]
+    },
+    "SecurityEvent": {
+      "title": "SecurityEvent",
+      "description": "Audit log of security-relevant authentication and access events.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eventType": { "type": "string", "maxLength": 80 },
+        "detail": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "eventType", "detail", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Role registry document for authorized ACNOBASE administrators.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["super_admin", "moderator"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "active", "createdAt"]
+    },
+    "UserSecuritySettings": {
+      "title": "UserSecuritySettings",
+      "description": "User-configurable account security preferences.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "singleDeviceEnabled": { "type": "boolean" },
+        "deviceApprovalEnabled": { "type": "boolean" },
+        "ipRiskProtectionEnabled": { "type": "boolean" },
+        "loginNotificationsEnabled": { "type": "boolean" },
+        "recoveryCodesRemaining": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "singleDeviceEnabled", "deviceApprovalEnabled", "ipRiskProtectionEnabled", "loginNotificationsEnabled", "updatedAt"]
+    },
+    "DeviceApproval": {
+      "title": "DeviceApproval",
+      "description": "Pending new-device sign-in approval request.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "deviceName": { "type": "string", "maxLength": 140 },
+        "requestStatus": { "type": "string", "enum": ["pending", "approved", "rejected", "expired"] },
+        "requestedAt": { "type": "string", "format": "date-time" },
+        "expiresAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "deviceName", "requestStatus", "requestedAt", "expiresAt"]
+    },
+    "SystemSetting": {
+      "title": "SystemSetting",
+      "description": "Global platform operational settings managed by administrators.",
+      "type": "object",
+      "properties": {
+        "maintenanceMode": { "type": "boolean" },
+        "registrationEnabled": { "type": "boolean" },
+        "uploadsEnabled": { "type": "boolean" },
+        "paymentsEnabled": { "type": "boolean" },
+        "sharingEnabled": { "type": "boolean" },
+        "publicLinksEnabled": { "type": "boolean" },
+        "ipStrictOneAccountPerIp": { "type": "boolean" },
+        "maxFileSizeMB": { "type": "number" },
+        "maxConcurrentUploads": { "type": "number" },
+        "gracePeriodDays": { "type": "number" },
+        "receiverNumber": { "type": "string", "maxLength": 30 },
+        "paymentInstructions": { "type": "string", "maxLength": 600 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["maintenanceMode", "uploadsEnabled", "updatedAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Protected administrator role assignment record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["super_admin", "admin", "moderator"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "active", "createdAt"]
+    },
+    "UserRestriction": {
+      "title": "UserRestriction",
+      "description": "Time-bound or permanent account restriction applied by an administrator.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["suspended", "login_restricted", "upload_restricted", "sharing_restricted", "new_session_restricted"] },
+        "reason": { "type": "string", "maxLength": 300 },
+        "active": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "releasedBy": { "type": "string", "maxLength": 128 },
+        "releasedAt": { "type": "string", "format": "date-time" },
+        "releaseNote": { "type": "string", "maxLength": 240 }
+      },
+      "required": ["uid", "type", "reason", "active", "createdBy", "createdAt"]
+    },
+    "IpSecurity": {
+      "title": "IpSecurity",
+      "description": "Hashed/masked IP risk and multi-account metadata record.",
+      "type": "object",
+      "properties": {
+        "ipHash": { "type": "string", "maxLength": 64, "pattern": "^[a-f0-9]{64}$" },
+        "ipMasked": { "type": "string", "maxLength": 64 },
+        "riskLevel": { "type": "string", "enum": ["low", "medium", "high"] },
+        "flagged": { "type": "boolean" },
+        "flagReason": { "type": "string", "maxLength": 240 },
+        "failedAttempts": { "type": "number" },
+        "lastSeenAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ipHash", "ipMasked", "riskLevel", "flagged", "lastSeenAt"]
+    },
+    "IpListEntry": {
+      "title": "IpListEntry",
+      "description": "IP allowlist or temporary blocklist policy entry.",
+      "type": "object",
+      "properties": {
+        "ipHash": { "type": "string", "maxLength": 64, "pattern": "^[a-f0-9]{64}$" },
+        "ipMasked": { "type": "string", "maxLength": 64 },
+        "reason": { "type": "string", "maxLength": 240 },
+        "active": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "expiresAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ipHash", "ipMasked", "reason", "active", "createdBy", "createdAt"]
+    },
+    "SubscriptionHistory": {
+      "title": "SubscriptionHistory",
+      "description": "Immutable ledger of plan and quota changes made by admins or approved payments.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "maxLength": 60 },
+        "previousPlan": { "type": "string", "enum": ["free", "basic_20", "pro_30"] },
+        "newPlan": { "type": "string", "enum": ["free", "basic_20", "pro_30"] },
+        "previousQuotaBytes": { "type": "number" },
+        "newQuotaBytes": { "type": "number" },
+        "reason": { "type": "string", "maxLength": 300 },
+        "adminId": { "type": "string", "maxLength": 128 },
+        "paymentId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "action", "previousPlan", "newPlan", "previousQuotaBytes", "newQuotaBytes", "reason", "adminId", "createdAt"]
+    },
+    "PaymentTransaction": {
+      "title": "PaymentTransaction",
+      "description": "Deduplicated ledger of approved payment transaction references.",
+      "type": "object",
+      "properties": {
+        "applicationId": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "planId": { "type": "string", "enum": ["basic_20", "pro_30"] },
+        "amountBDT": { "type": "number" },
+        "method": { "type": "string", "maxLength": 40 },
+        "approvedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["applicationId", "ownerId", "planId", "amountBDT", "method", "approvedBy", "createdAt"]
+    },
+    "SystemIncident": {
+      "title": "SystemIncident",
+      "description": "Operational or security incident tracked in the Admin Security Center.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "detail": { "type": "string", "maxLength": 500 },
+        "severity": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "resolvedBy": { "type": "string", "maxLength": 128 },
+        "resolvedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "detail", "severity", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Private user account profiles." },
+    "/users/{uid}/devices/{deviceId}": { "schema": { "$ref": "#/entities/UserDevice" }, "description": "Active device session records." },
+    "/userSecurity/{uid}": { "schema": { "$ref": "#/entities/UserSecuritySettings" }, "description": "User security and device-protection settings." },
+    "/deviceApprovals/{approvalId}": { "schema": { "$ref": "#/entities/DeviceApproval" }, "description": "Pending new-device approval requests." },
+    "/phoneLookup/{phoneHash}": { "schema": { "$ref": "#/entities/PhoneLookup" }, "description": "Hashed Bangladesh phone directory." },
+    "/folders/{folderId}": { "schema": { "$ref": "#/entities/Folder" }, "description": "User-owned nested folders." },
+    "/files/{fileId}": { "schema": { "$ref": "#/entities/FileItem" }, "description": "Private file metadata records." },
+    "/files/{fileId}/comments/{commentId}": { "schema": { "$ref": "#/entities/FileComment" }, "description": "Comments on files." },
+    "/shares/{shareId}": { "schema": { "$ref": "#/entities/Share" }, "description": "Phone-number and email-based share edges." },
+    "/storageUsage/{uid}": { "schema": { "$ref": "#/entities/StorageUsage" }, "description": "Per-user storage quota and usage counters." },
+    "/storageEvents/{eventId}": { "schema": { "$ref": "#/entities/StorageEvent" }, "description": "Storage ledger events." },
+    "/uploadSessions/{uploadId}": { "schema": { "$ref": "#/entities/UploadSession" }, "description": "Resumable upload sessions." },
+    "/subscriptions/{subscriptionId}": { "schema": { "$ref": "#/entities/Subscription" }, "description": "User subscription records." },
+    "/paymentApplications/{applicationId}": { "schema": { "$ref": "#/entities/PaymentApplication" }, "description": "Manual payment applications for review." },
+    "/notifications/{notificationId}": { "schema": { "$ref": "#/entities/Notification" }, "description": "User notifications." },
+    "/supportTickets/{ticketId}": { "schema": { "$ref": "#/entities/SupportTicket" }, "description": "Customer support tickets." },
+    "/announcements/{announcementId}": { "schema": { "$ref": "#/entities/Announcement" }, "description": "Platform announcements." },
+    "/adminUsers/{uid}": { "schema": { "$ref": "#/entities/AdminUser" }, "description": "Admin role registry." },
+    "/adminRoles/{roleId}": { "schema": { "$ref": "#/entities/AdminRole" }, "description": "Server-managed administrator role records." },
+    "/adminAuditLogs/{logId}": { "schema": { "$ref": "#/entities/AdminAuditLog" }, "description": "Immutable admin audit log." },
+    "/userRestrictions/{restrictionId}": { "schema": { "$ref": "#/entities/UserRestriction" }, "description": "User account and feature restrictions." },
+    "/ipSecurity/{ipHash}": { "schema": { "$ref": "#/entities/IpSecurity" }, "description": "Hashed IP risk and usage records." },
+    "/ipAllowlist/{entryId}": { "schema": { "$ref": "#/entities/IpListEntry" }, "description": "Allowlisted network entries." },
+    "/ipBlocklist/{entryId}": { "schema": { "$ref": "#/entities/IpListEntry" }, "description": "Temporarily blocked network entries." },
+    "/subscriptionHistory/{historyId}": { "schema": { "$ref": "#/entities/SubscriptionHistory" }, "description": "Subscription and quota adjustment history." },
+    "/paymentTransactions/{transactionId}": { "schema": { "$ref": "#/entities/PaymentTransaction" }, "description": "Unique approved payment transaction ledger." },
+    "/systemIncidents/{incidentId}": { "schema": { "$ref": "#/entities/SystemIncident" }, "description": "Tracked security and operational incidents." },
+    "/securityEvents/{eventId}": { "schema": { "$ref": "#/entities/SecurityEvent" }, "description": "Security event log." },
+    "/systemSettings/{settingId}": { "schema": { "$ref": "#/entities/SystemSetting" }, "description": "Platform system settings." }
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "files": {},
+  "folders": {},
+  "uploads": {},
+  "shares": {},
+  "phoneDirectory": {},
+  "emailDirectory": {},
+  "accounts": {
+    "admin_primary": {
+      "uid": "admin_primary",
+      "authMode": "admin",
+      "displayName": "ACNOBASE Administrator",
+      "email": "messi2009@gmail.com",
+      "planId": "pro_30",
+      "quotaBytes": 32212254720,
+      "accountStatus": "active",
+      "isAdmin": true,
+      "createdAt": 1797831627383,
+      "updatedAt": 1797831627383
+    }
+  },
+  "userSecurity": {
+    "admin_primary": {
+      "uid": "admin_primary",
+      "failedAttempts": 0,
+      "lockUntil": 0,
+      "singleDeviceEnabled": true,
+      "deviceApprovalEnabled": false,
+      "ipRiskProtectionEnabled": true,
+      "loginNotificationsEnabled": true,
+      "recoveryCodes": [],
+      "updatedAt": 1797831627383
+    }
+  },
+  "devices": {
+    "admin_primary__dev_45cxz6jltc": {
+      "deviceId": "dev_45cxz6jltc",
+      "uid": "admin_primary",
+      "deviceName": "Chrome on Windows",
+      "browser": "Chrome",
+      "os": "Windows",
+      "ipHash": "313f6ba1bbcda8838e1cf524",
+      "trusted": true,
+      "status": "active",
+      "firstSeenAt": 1797831627383,
+      "lastActiveAt": 1797832817940
+    }
+  },
+  "sessions": {
+    "ses_3c15c7cacbed64ea6e9b1f684a7e": {
+      "sessionId": "ses_3c15c7cacbed64ea6e9b1f684a7e",
+      "uid": "admin_primary",
+      "deviceId": "dev_45cxz6jltc",
+      "isAdmin": true,
+      "authMode": "admin",
+      "email": "messi2009@gmail.com",
+      "ipHash": "e382a27fee1c6dcc1057faa2",
+      "status": "active",
+      "createdAt": 1797831627383,
+      "expiresAt": 1798436427383
+    },
+    "ses_8b36c36dac2cb37970cb89532153": {
+      "sessionId": "ses_8b36c36dac2cb37970cb89532153",
+      "uid": "admin_primary",
+      "deviceId": "dev_45cxz6jltc",
+      "isAdmin": true,
+      "authMode": "admin",
+      "email": "messi2009@gmail.com",
+      "ipHash": "313f6ba1bbcda8838e1cf524",
+      "status": "revoked",
+      "createdAt": 1797832799849,
+      "expiresAt": 1798437599849,
+      "revokedReason": "user_logout",
+      "revokedAt": 1797832809829
+    },
+    "ses_ceaf240ed5df15116faf4af19528": {
+      "sessionId": "ses_ceaf240ed5df15116faf4af19528",
+      "uid": "admin_primary",
+      "deviceId": "dev_45cxz6jltc",
+      "isAdmin": true,
+      "authMode": "admin",
+      "email": "messi2009@gmail.com",
+      "ipHash": "313f6ba1bbcda8838e1cf524",
+      "status": "revoked",
+      "createdAt": 1797832814761,
+      "expiresAt": 1798437614761,
+      "revokedReason": "user_logout",
+      "revokedAt": 1797832817940
+    }
+  },
+  "deviceApprovals": {},
+  "loginHistory": [],
+  "ipRegistrations": {},
+  "ipSecurity": {},
+  "ipAllowlist": {},
+  "ipBlocklist": {},
+  "userRestrictions": [],
+  "subscriptionHistory": [],
+  "paymentTransactions": {},
+  "announcements": [],
+  "systemIncidents": [],
+  "notifications": [],
+  "payments": [],
+  "tickets": [],
+  "storageEvents": [],
+  "knownQuotas": {},
+  "settings": {
+    "maintenanceMode": false,
+    "registrationEnabled": true,
+    "uploadsEnabled": true,
+    "paymentsEnabled": true,
+    "sharingEnabled": true,
+    "publicLinksEnabled": false,
+    "ipStrictOneAccountPerIp": true,
+    "maxFileSizeMB": 10240,
+    "maxConcurrentUploads": 4,
+    "gracePeriodDays": 3,
+    "receiverNumber": "01983663673",
+    "paymentInstructions": "Send the exact BDT amount via Send Money / Payment to the receiver number below, then submit your sender number and transaction ID for verification."
+  },
+  "siteContent": {
+    "heroHeadline": "Your Digital World. Organized. Protected. Accessible Anywhere.",
+    "heroSubheadline": "ACNOBASE is a modern cloud storage platform designed to help individuals securely store, organize, access, and share their digital files from anywhere in the world.",
+    "billingPeriodLabel": "Monthly (30 days)",
+    "aboutMission": "ACNOBASE is a cloud storage platform built to make digital file management simple, accessible, and organized. Our goal is to provide people with a dependable place to store, manage, and share their digital content across devices and locations.",
+    "aboutVision": "To serve individuals and creators worldwide with clear privacy commitments, transparent storage quotas, international phone and email sign-in, and dependable resumable uploads even on slower mobile networks.",
+    "creatorCredit": "THATA",
+    "supportEmail": "rhrfcb@gmail.com",
+    "supportWhatsapp": "+8801983663673",
+    "internationalPaymentsNote": "Bangladesh mobile financial services (bKash, Nagad, Rocket, PathaoPay, CellFin, Muktopay, TallyPay) are active today. International card and multi-currency gateways are planned and will be enabled without altering existing accounts.",
+    "maintenanceNotice": "",
+    "faqs": [
+      {
+        "q": "What is included in the Free plan?",
+        "a": "Every account receives 5 GB of private storage with folder organization, resumable uploads, PDF/video/audio previews, file sharing, device management, and 8 single-use PIN recovery codes."
+      },
+      {
+        "q": "Can I register from outside Bangladesh?",
+        "a": "Yes. ACNOBASE accepts international email addresses, Google Sign-In, and international phone numbers validated in standard E.164 format across more than 100 countries."
+      },
+      {
+        "q": "What happens to my files if a subscription expires or is downgraded?",
+        "a": "ACNOBASE never silently deletes existing user files on expiry or downgrade. If your stored bytes exceed your available quota, new uploads are paused until you renew, upgrade, or free up space."
+      },
+      {
+        "q": "How are manual payments verified?",
+        "a": "After you submit your sender number, amount, and transaction ID, an authorized billing administrator verifies the transaction independently before activating your plan. Duplicate transaction IDs are rejected automatically."
+      },
+      {
+        "q": "Can administrators browse my private documents?",
+        "a": "No routine file browsing is built into the ACNOBASE Admin Control Center. Administrators manage operational metadata, quotas, subscriptions, abuse flags, and security logs only."
+      },
+      {
+        "q": "Does ACNOBASE currently use end-to-end zero-knowledge encryption?",
+        "a": "Not yet. Today, ACNOBASE protects files using HTTPS encryption in transit, server-confined storage, strict role/owner access controls, and short-lived signed preview tokens. True client-side end-to-end encryption is on the future roadmap."
+      }
+    ],
+    "updatedAt": 1797832701511
+  },
+  "contactMessages": [],
+  "adminAuditLogs": [
+    {
+      "id": "al_b0eb9c162fa5",
+      "adminId": "admin_primary",
+      "action": "admin_login",
+      "targetId": "admin_primary",
+      "summary": "Administrator signed in from Chrome on Windows",
+      "createdAt": 1797832814761
+    },
+    {
+      "id": "al_45e63c1fbb71",
+      "adminId": "admin_primary",
+      "action": "admin_login",
+      "targetId": "admin_primary",
+      "summary": "Administrator signed in from Chrome on Windows",
+      "createdAt": 1797832799850
+    },
+    {
+      "id": "al_311926d00b25",
+      "adminId": "admin_primary",
+      "action": "admin_login",
+      "targetId": "admin_primary",
+      "summary": "Administrator signed in from Chrome on Windows",
+      "createdAt": 1797831627384
+    }
+  ]
+}

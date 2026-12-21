@@ -1,0 +1,6 @@
+{
+  "name": "ACNOBASE",
+  "description": "Private cloud storage by THATA with resumable video and PDF uploads, nested folders, document previews, phone-number sharing, subscriptions, and role-protected administration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
